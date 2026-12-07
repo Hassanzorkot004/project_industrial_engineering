@@ -1,0 +1,148 @@
+/* =========================================================
+   DMAIC Guide — design system
+   Direction : manuel d'ingénierie qualité. Sobre, dense, lisible.
+   Les noms de variables historiques (--navy, --accent, --surface…)
+   sont conservés : les simulations en dépendent.
+   ========================================================= */
+
+:root {
+  /* Surfaces */
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-alt: #eef1f6;
+  --border: #dbe1ea;
+  --border-strong: #c3cddb;
+
+  /* Texte */
+  --text: #122033;
+  --muted: #566780;
+
+  /* Marque */
+  --navy: #0b1a30;
+  --navy-soft: #16294a;
+  --navy-line: #243a60;
+  --accent: #1f5bd8;
+  --accent-strong: #1747b0;
+  --accent-soft: #e7eefc;
+
+  /* Forme */
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 2px rgba(11, 26, 48, 0.05), 0 6px 20px rgba(11, 26, 48, 0.06);
+  --shadow-lg: 0 2px 4px rgba(11, 26, 48, 0.06), 0 16px 40px rgba(11, 26, 48, 0.12);
+  --container: 1180px;
+
+  /* Typographie */
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+
+/* ---------- Une couleur par phase DMAIC ----------
+   Posées via data-phase="define|measure|…" sur un élément parent ;
+   --phase (aplat), --phase-strong (texte), --phase-soft (fond). */
+[data-phase='define']  { --phase: #2563eb; --phase-strong: #1747b0; --phase-soft: #e7eefc; }
+[data-phase='measure'] { --phase: #0e8f8a; --phase-strong: #0b6f6b; --phase-soft: #e1f4f3; }
+[data-phase='analyze'] { --phase: #7c5acc; --phase-strong: #5b3ba8; --phase-soft: #efeafa; }
+[data-phase='improve'] { --phase: #d9822b; --phase-strong: #9a4f08; --phase-soft: #fdf0e1; }
+[data-phase='control'] { --phase: #1f9d57; --phase-strong: #17693b; --phase-soft: #e4f4ea; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--navy);
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 700; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.35rem, 2.5vw, 1.75rem); }
+h3 { font-size: 1.08rem; }
+p { margin: 0 0 1em; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-strong); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+::selection { background: #d6e4ff; color: var(--navy); }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section { padding-block: 2.75rem; }
+.muted { color: var(--muted); }
+
+/* Surtitre en capitales espacées, façon planche technique */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.btn--primary { background: var(--accent); color: #fff; box-shadow: 0 1px 2px rgba(11, 26, 48, 0.2); }
+.btn--primary:hover { background: var(--accent-strong); color: #fff; }
+.btn--ghost { background: rgba(255, 255, 255, 0.04); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.btn--outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.btn--outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.grid-cards {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
